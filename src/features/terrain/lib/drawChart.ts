@@ -1,6 +1,7 @@
 import type { Dive } from '../../../shared/document';
 import { DOCK, WORLD, type Point } from '../../../shared/geometry';
 import { waterAt, visibility } from '../model/field';
+import { paintAnchors, paintTether } from '../../tether/lib/drawTether';
 
 function strokePath(ctx: CanvasRenderingContext2D, points: Point[], color: string, dash: number[] = []) {
   if (points.length < 2) return;
@@ -27,6 +28,8 @@ export function paintChart(ctx: CanvasRenderingContext2D, base: HTMLCanvasElemen
   for(let i=80;i<WORLD.height;i+=160) ctx.fillText(String(560-i).padStart(3,'0'),8,i-5);
   const scaleY=WORLD.height-27; ctx.fillText('100 m',WORLD.width-125,scaleY);
   ctx.strokeStyle='#b1ced1'; ctx.strokeRect(WORLD.width-125,scaleY+7,100,2);
+  paintTether(ctx,dive);
+  paintAnchors(ctx,dive);
   strokePath(ctx,dive.trail,'#94c7cd5c');
   if(dive.route) strokePath(ctx,dive.route.points,'#f5c584',[7,6]);
   for(const point of dive.readings) {
